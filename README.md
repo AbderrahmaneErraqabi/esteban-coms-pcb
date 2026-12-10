@@ -33,4 +33,3 @@ Each module connects to the STM32 over its own UART. The schematic shows RTS/CTS
 
 ![Back 3D render of the Esteban 11 communications board](pcb-back.jpg)
 
-**Credits** · Esteban Voiture Solaire, Polytechnique Montréal. Portfolio write-up by Abderrahmane Er-Raqabi.
