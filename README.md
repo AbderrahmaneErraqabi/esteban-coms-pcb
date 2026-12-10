@@ -8,7 +8,7 @@ The Esteban solar car team at Polytechnique Montréal developed this communicati
 
 I contributed to the XBee subsystem as part of Esteban's hardware team, focusing on the Digi XBee-PRO 900HP radio and the XBee 3 Cellular LTE Cat 1 modem. The communications board was a team design.
 
-Each module has its own interface to the STM32. The schematic shows UART data, RTS/CTS hardware flow control, reset, and status signals for the RF and LTE paths. Both modules use 3.3 V and have local decoupling. The two modules occupy the lower portion of the board in the front render.
+Each module connects to the STM32 over its own UART. The schematic shows RTS/CTS hardware flow control, reset, and status signals for both modules. Both use a 3.3 V supply with local decoupling.
 
 ## Board architecture
 
@@ -16,9 +16,18 @@ Each module has its own interface to the STM32. The schematic shows UART data, R
 | --- | --- |
 | Host controller | STM32F446RE |
 | Vehicle bus | CAN through a TI SN65HVD232 transceiver |
-| Wireless communications | Digi XBee-PRO 900HP for the 900 MHz link and Digi XBee 3 Cellular LTE Cat 1 for cellular connectivity |
+| 900 MHz radio | XBee-PRO 900HP exchanges data directly with a compatible radio. |
+| Cellular link | XBee 3 Cellular LTE Cat 1 exchanges data over a cellular network. |
 | Positioning | u-blox MAX-8C GPS receiver |
 | Local storage | microSD and EEPROM |
+
+## Board overview
+
+![KiCad system schematic showing the STM32 connected to CAN, GPS, XBee radio and LTE, microSD, EEPROM, and the debug interface](board-overview.png)
+
+## XBee wiring
+
+![KiCad schematic showing the UART, flow control, reset, status, and 3.3 V connections for both XBee modules](xbee-wiring.png)
 
 ## Back view
 
